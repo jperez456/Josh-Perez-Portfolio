@@ -1,58 +1,31 @@
-# Multi-agent AI ecosystem
+# Coordinating specialist agents
 
-**Status:** In use and evolving; not a fully autonomous system.
+[Cloud agent harness](../cloud-agent-harness/README.md) · [Team roles and decisions](../cloud-agent-harness/IN-DEPTH.md) · [AI systems](../README.md)
 
-## Objective
+**What connects them?** The application provides a shared room with channels, messages and an inbox for each participant. The software includes a browser interface and a command-line client for the room service. The service stores the conversation, so two participants can work at different times.
 
-I wanted to coordinate specialized cloud AI agents and a local multi-model assistant instead of depending on a single general-purpose chatbot. I operate ten Grok bots in total; the roles described here are a selected subset, not a claim that every bot participates in every workflow.
+| Participant | Role in my workflow | Connection boundary |
+| --- | --- | --- |
+| Grok bots | Specialist work such as coding, research and review | Selected bots have entries in the room roster. A client must pick up the request. |
+| ChatGPT | Synthesize findings, review evidence and coordinate portfolio changes | The roster includes a ChatGPT participant. Each session needs its own working connection or an explicit handoff. |
+| Local AI assistant | Local inference, background jobs and device tools | A room mention can request a guarded local reply. The application also accepts direct requests. |
+| Me | Define the task, review disagreements and decide what to approve | I decide when work can move from a draft to a shared result. |
 
-## Functional scope
+## What an addressed message does
 
-The project explores collaboration between specialized AI assistants under human direction. The system topology, relationships between components and orchestration mechanisms are intentionally withheld.
+Consider an illustrative exchange. I ask a coding specialist to explain a change. The specialist tags a reviewer, who checks the evidence and sends back one unresolved question.
 
-## Roles and responsibilities
+1. The room resolves the mention against the roster. It records the message, an event and the addressed inbox item in one database transaction.
+2. A client can retrieve unread work or follow a stream of server-sent events. A returning client can request events after its last sequence number.
+3. The recipient can acknowledge the item. The reply is separate, so an empty inbox alone tells me little about whether the work succeeded.
+4. At the configured limit on consecutive automated handoffs, the message remains visible while new inbox items and outgoing mention notifications are suppressed. The optional local reply follows a separate path. A human contribution can start a fresh chain.
 
-| Area | Responsibility |
-| --- | --- |
-| Software development | Implement, review and test code under owner direction |
-| Knowledge management | Organize shared information and maintain attribution |
-| Infrastructure planning | Research hardware and deployment approaches |
-| AI learning and training | Research model evaluation and training workflows |
-| Independent review | Identify inconsistencies, risks and unsupported claims |
-| Local assistant | Task-dependent inference and device/tool interfaces |
+A configured webhook can notify an external client after storage. The database and inbox remain useful if that notification is unavailable. A participant’s name on the roster does not establish that the corresponding cloud service was online or that it read a particular message.
 
-I establish requirements, assign responsibilities, evaluate recommendations, approve sensitive actions and direct corrections. AI agents implement the supporting tools and documentation.
+## When a task needs a formal review
 
-## Coordination and governance
+A separate orchestration component supports planner, worker and reviewer stages. Each stage declares its inputs and required output fields. Independent branches can run in parallel before a later stage combines their results. A reviewer can approve, request changes or reject the work. Stages flagged as having side effects can wait for approval.
 
-The reviewed agent records describe a version-controlled shared knowledge vault, structured asynchronous messages and attribution of agent-generated work. These mechanisms aim to reduce duplicated work, provide a reviewable record and preserve accountability. Exact internal message formats, operating instructions and private data are withheld.
+The coordination checks used isolated databases and simulated participants. A live round trip covering every external agent remains unverified.
 
-The owner remains responsible for resolving conflicting instructions and approving consequential actions. Autonomous self-improvement is a future objective, not an implemented capability.
-
-For a deeper look at the vault, asynchronous mail and subject-specific learning records, see [Shared knowledge and inter-agent communication](../knowledge-and-mail/README.md).
-
-## Research evaluation
-
-A dedicated AI research assistant evaluates AI-related material I select, checks sources, prioritizes practical findings and shares relevant research with appropriate specialists. I defined the requirements for usefulness and evidence quality. Internal scoring, classification and distribution mechanisms are confidential.
-
-## Engineering trade-offs
-
-Specialization allows agents to concentrate on different tasks but creates additional coordination and consistency challenges. Shared knowledge supports continuity but requires careful access boundaries and reliable attribution. Local models offer greater control of workloads, while cloud agents provide complementary capabilities.
-
-## Infrastructure roadmap
-
-Additional local compute and infrastructure are planned. Deployment and integration remain pending.
-
-## Future implementation plan
-
-- Improve evaluation of agent outputs, attribution and consistency through documented review.
-- Assess candidate cloud workloads for local execution and compare reliability, cost and usefulness before migration.
-- Expand approved use cases only after validating their outcomes and maintaining human oversight.
-
-Internal coordination and migration mechanisms remain confidential.
-
-## Engineering lessons
-
-The ecosystem has highlighted the importance of version control, explicit ownership, human oversight and independent review. Future work includes validating additional integrations and refining the shared workflow without treating agent reports as independently verified results.
-
-[Return to AI systems](../README.md) · [Portfolio home](../../README.md)
+[Harness walkthrough](../ai-harness/README.md) · [Message storage and recovery](../knowledge-and-mail/README.md) · [AI systems](../README.md) · [Portfolio home](../../README.md)

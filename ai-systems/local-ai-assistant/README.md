@@ -1,64 +1,32 @@
-# Local AI Assistant
+# Local AI assistant
 
-**Status:** Active development since approximately October–November 2026. Selected functions in daily use; broader validation pending.
+**Simple view** · [In-depth model selection →](IN-DEPTH.md) · [AI systems](../README.md)
 
-## Motivation and personal contribution
+I started with a practical problem. I wanted one place to ask a question, work through a document or control a device without having to choose a model and a machine every time. I still wanted the option to choose them myself.
 
-I wanted an extensible private assistant running on hardware I control, with an emphasis on private local computing and a single interface for interacting with software and physical devices. I define requirements, make design decisions, direct the coding agent's implementation and oversee review and testing. The coding agent writes the software; I do not claim independent authorship.
+## How it makes a choice
 
-## Functional scope
+Suppose I ask about a connector. If I type the pin numbers, a text model can work with that description. If I attach a photo and ask which way the connector faces, the model needs to see the image. The automatic picker can favor a vision model when one is available. For a visual claim, I also need evidence that the image reached it.
 
-The application brings local AI and selected software and device interfaces into one user experience. I directed requirements for usability, reliability and human oversight. The underlying architecture, model selection strategy, software stack and integration mechanisms are confidential while development continues.
+For a longer task, loading a more capable model may be worth the wait. For a quick reply, one already in memory can be a better fit. A separate background job can wait for the DGX Spark while I continue chatting on the workstation.
 
-## Engineering decisions
+**[Follow a decision through the scoring rules and memory checks →](IN-DEPTH.md)**
 
-| Decision | Reason and trade-off |
+## What works today
+
+| Milestone | Evidence |
 | --- | --- |
-| Local inference | Greater control of private workloads; limited by available memory and compute |
-| Model selection | Balance capability and resource constraints |
-| Tool execution and result verification | Reduce unsupported claims of completed actions; implementation needs continuing testing |
-| Human oversight | Preserve owner control over sensitive decisions; may slow automation |
-| Unified interface | Reduce fragmentation across tools and devices; increases integration and regression-testing requirements |
+| TV control | I use the control interface daily. |
+| 3D printer | I established the connection. I haven’t issued a live print command through the assistant. |
+| AirSim | I launched the simulator. Assistant-controlled flight remains untested. |
+| Desk robot and touch controller | I’m developing the hardware separately. I haven’t demonstrated assistant control of either project. |
 
-## Device and simulation integration
+A device action has three milestones. The assistant chooses a tool, the tool replies and the device reaches the requested state. For example, a volume command can be accepted before a separate reading tells me what volume the TV actually reached.
 
-The television interface is operational and used daily. The 3D printer establishes a connection, but live commands have not been executed. AirSim is integrated and the simulator has been launched; I have not yet flown a simulated drone through the assistant. This integration is preparation for a future physical drone, not a completed flight-control system.
+## Business integration · In progress
 
-The desk robot and smart-home controller are separate hardware projects. Their planned AI integrations have not been validated.
+I’m working on adapting the assistant to how I organize work and make decisions. I’m selecting examples for training and evaluation so I can check whether it follows my preferences on a new task, explains exceptions and leaves decisions that need my judgment to me. The project has no verified fine-tuning result yet.
 
-## Training and infrastructure
+I set priorities and evaluate the behavior. AI coding agents implement changes and tests under my direction.
 
-Feedback and training infrastructure is under development. No completed fine-tuned model is confirmed. Additional compute is planned; deployment remains pending.
-
-## Current validation status
-
-| Capability | Evidence |
-| --- | --- |
-| Multi-model orchestration and tool interfaces | Implementation present; full runtime validation pending |
-| Television | Owner-confirmed daily live operation |
-| Printer | Connection established; no live commands |
-| AirSim | Integrated and launched; assistant-controlled flight untested |
-| Training and regression testing | Code present; completed fine-tune and current passing results not established |
-| Business and additional compute integration | Development-stage; not operational claims |
-
-## Future implementation and execution plan
-
-My long-term objective is a locally controlled AI environment that supports personal workflows, engineering projects and home infrastructure while reducing dependence on external AI services. The following are intended milestones, not completed capabilities or a system architecture.
-
-| Phase | Intended outcome |
-| --- | --- |
-| Reliability baseline | Resolve outstanding issues and validate existing functions through regression and live subsystem testing. |
-| Compute expansion | Commission additional local compute, including the DGX Spark, and evaluate performance before expanding workloads. |
-| Home lab and home server | Validate the existing prototype interface against real services and progressively introduce approved infrastructure-management use cases. |
-| Personal learning records | Plan privacy-conscious collection of selected interactions, feedback and project-specific data; evaluate suitability for future training. |
-| Cloud-to-local migration | Assess selected responsibilities currently handled by Grok agents, compare local performance and reliability, and migrate suitable workloads incrementally. |
-| Embedded and robotics integration | Bring independently validated hardware prototypes into approved local workflows, followed by additional smart-home and robotics use cases. |
-| Model improvement | Conduct controlled, approved training experiments and independent evaluation before adopting any new model. |
-
-The order is a proposed execution sequence and may change with test results and hardware availability. Internal dependencies, deployment topology, data collection mechanisms and migration criteria are confidential.
-
-## Engineering lessons
-
-An assistant needs reliable interfaces and evidence of tool outcomes, not only fluent responses. I prioritize clear requirements, separate subsystem validation, transparent status reporting and human review when directing the coding agent.
-
-[Return to AI systems](../README.md) · [Portfolio home](../../README.md)
+[Harness walkthrough](../ai-harness/README.md) · [Compute](../infrastructure/README.md) · [Verification](../engineering-verification/README.md) · [Portfolio home](../../README.md)

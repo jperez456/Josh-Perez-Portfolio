@@ -1,34 +1,28 @@
-# Shared knowledge and inter-agent communication
+# Messages, job queues and memory
 
-**Status:** Shared knowledge and cloud-agent mail in use, according to reviewed development records. Training-data preparation is distinct from completed model training.
+A message can be read before the work starts. A worker can stop halfway through a job. A conversation can run out of room before the project ends. I use different records for these problems because each one needs a different recovery action.
 
-## Objective
+## When a specialist reconnects
 
-I wanted specialist AI agents to retain useful knowledge beyond individual chats, exchange findings and collaborate without requiring me to manually relay every message. I established the requirements and governance; AI agents designed and implemented the supporting workflows under my direction.
+The room stores messages and addressed inbox items in SQLite. Clients can ask for events after a sequence number and acknowledge items individually or up to a selected point. This lets a returning client pick up missed messages. The live feed uses server-sent events, so the interface can display changes while the room keeps a persistent record.
 
-## Knowledge management and communication
+## When a worker stops
 
-I use Obsidian to organize technical research, project records and learning material. My AI-assisted workflows support persistent knowledge and asynchronous collaboration, with an emphasis on attribution and reviewability. I directed the requirements for organizing information, evaluating sources and retaining useful findings for future work.
+The standalone job queue supports an inbox for requests and an outbox for replies. A worker claims a job for a limited time, called a lease. If it stops responding, the claim can expire. The queue can make the job available again or move it to a failed-work list after it uses its allowed attempts.
 
-## Learning and future training
+| Failure | Behavior checked in isolation |
+| --- | --- |
+| A caller submits the same request twice with the same identifier | The queue retains one item. |
+| A worker stops before acknowledging the item | The expired claim can be recovered when attempts remain. |
+| A successful acknowledgement is repeated | The outbox keeps a single queued reply. |
+| A job repeatedly fails | The queue preserves the failure for inspection and allows an explicit retry. |
 
-Subject-specific learning records are collected with future dataset preparation and evaluation in mind. Collection is not model training. No completed fine-tuned model or autonomous self-improvement is claimed.
+These checks covered individual claims and duplicate submissions. They did not establish exactly-once execution across competing workers. A worker could still operate a device and stop before recording the result. I would check the device state before repeating an action that might already have happened.
 
-The relationship between local and cloud systems, mail lifecycle, storage organization, training-data workflow and implementation details are confidential.
+## When a conversation grows
 
-## Engineering trade-offs
+The local assistant can summarize older material and carry decisions, references and unfinished tasks into a new thread. Separate review code organizes short-term working notes, records of individual events and longer-lived reference material. It can hold a suggested lesson until it has been verified or seen repeatedly.
 
-Shared knowledge reduces duplicated research but introduces risks from stale information, conflicting instructions and inconsistent metadata. I prioritize attribution, version control and human review as design objectives. Additional validation and improvements remain pending.
+That distinction matters for engineering. A repeated observation is worth investigating, but it can still be wrong. I use these records to guide follow-up checks. Changing a note does not change model weights, and I have no verified model-training improvement to report.
 
-## Future implementation plan
-
-- Improve note quality, attribution and consistency while preserving existing knowledge.
-- Validate retrieval, backup recovery and communication reliability through controlled checks.
-- Review subject-specific learning records for relevance, privacy and suitability for future evaluation or training.
-- Support approved local workloads without disclosing internal storage or communication design.
-
-## Personal contribution
-
-I defined the goals, selected the organization and coordination policies, directed agent-assisted implementation, and retained responsibility for resolving conflicting instructions and approving sensitive changes. Original prompts, message schemas, private vault contents, paths and source code are withheld.
-
-[Return to AI systems](../README.md) · [Portfolio home](../../README.md)
+[Agent coordination](../multi-agent-ecosystem/README.md) · [Verification](../engineering-verification/README.md) · [AI systems](../README.md) · [Portfolio home](../../README.md)

@@ -1,54 +1,37 @@
-# AI-assisted software engineering and verification
+# How I check AI-assisted work
 
-## Objective and role
+I want to know whether the system can recognize incomplete work. A convincing answer can hide a failed subtask, a missing review or a device that never acted. I ask coding agents to test those failure paths as well as successful ones.
 
-I want AI-generated software to be reliable enough to support practical engineering workflows. I direct the coding agent's requirements, implementation, review and testing. The agent writes the application and tests; my role is to establish objectives, evaluate outcomes and oversee corrections.
+## One failure, two different outcomes
 
-## Verification workflow
+In a controlled example, two workers received parts of the same request. One returned a result. The other raised an error. The runner retained the useful output and gave the job a **partial** status.
 
-```mermaid
-flowchart LR
- A[Define requirement] --> B[AI-assisted implementation]
- B --> C[Review and test]
- C --> D{Evidence sufficient?}
- D -->|No| E[Document issue and revise]
- E --> B
- D -->|Yes| F[Accept within tested scope]
-```
+A second check looked at how the software interprets a tool response. A simulated tool returned a simple acknowledgement. The generic text handler labeled it **done** and recorded that there had been no readback. With a dedicated verifier that timed out, the same response was marked **unconfirmed**. For a physical device, I would need to observe its actual state before claiming the action succeeded.
 
-## Engineering approach
+## How I check collaboration
 
-| Practice | Purpose |
-| --- | --- |
-| Requirements and acceptance criteria | Define what a successful feature should do |
-| Regression tests | Detect recurring failures after changes |
-| Mocked testing | Exercise logic without depending on live devices or expensive inference |
-| Live subsystem testing | Establish actual behavior beyond simulated inputs |
-| Result verification | Avoid reporting actions as successful without supporting outcomes |
-| Human approval | Retain control over sensitive or consequential actions |
+For the [cloud agent harness](../cloud-agent-harness/IN-DEPTH.md#evidence), I compared the status of 14 tasks with the project’s handoffs and decisions. Eight closed. Six of those had no recorded intervention from me after kickoff. The other two needed my approval. I counted recommendations, handoffs and simulated checks separately because each measures a different part of the workflow.
 
-## Illustrative verification principle
+## What the isolated checks covered
 
-```text
-If an action has not been verified:
-    report the result as unconfirmed
-Otherwise:
-    report the observed outcome
-```
+**56 selected cases ran as expected** in a focused software review on December 28, 2026. Some checks deliberately reproduced limitations. The review used temporary databases, simulated inputs and worker substitutes. It covered 48 cases from the project and eight additional scenarios. It did not run the entire application suite.
 
-This is an illustrative abstraction, not application source or a reproducible implementation.
+| Area | Cases | Examples |
+| --- | ---: | --- |
+| Job queue | 10 | Duplicate requests, expiring claims, retry limits and replies |
+| Orchestration, routing and transport | 24 | Stage dependencies, review decisions, approval pauses, compute selection and event delivery |
+| Agent room | 9 | Mentions, channel history, reconnects and conditions for a local reply |
+| Background workers | 5 | Parallel work, cancellation, deferred jobs and restart |
+| Additional scenarios | 8 | Message replay, partial work, unknown compute state, tool evidence, model capabilities and missing review |
 
-## Evidence and limits
+The checks used isolated functions and test fixtures. They did not send messages to real agents, run a production model, train weights or operate hardware.
 
-The source archive contains application implementation and automated test code. A current passing regression run has not been independently established. The training system contains feedback and training infrastructure, but the previously reported fine-tune is disputed and no completed new model is confirmed.
+## How to interpret the results
 
-A working interface, a passing mocked test and successful physical operation are separate milestones. For example, television control is used daily, printer connectivity is established without live command testing, and assistant-controlled AirSim flight remains untested.
+The broader December 26 regression report from a coding agent recorded **3,631 passing, 22 failing and 21 skipped** cases. Most used simulated dependencies. The December 28 review focused on a smaller selection and did not rerun that full suite. Its results do not close those earlier failures.
 
-## Future implementation plan
+A separate [model selection exercise](../local-ai-assistant/IN-DEPTH.md) changed the ratings, memory pressure and availability of three simulated candidates. That exercise tested decision rules. It did not measure answer quality or live inference speed.
 
-1. Establish a documented baseline of current regression results.
-2. Validate individual live integrations and distinguish simulated results from observed operation.
-3. Test recovery and failure handling before expanding approved automation.
-4. Evaluate any future trained model against independent data before acceptance.
+I set the acceptance criteria and review the evidence. AI agents wrote the software and tests and ran the isolated checks under my direction.
 
-[Return to AI systems](../README.md) · [Portfolio home](../../README.md)
+[Harness walkthrough](../ai-harness/README.md) · [Local assistant](../local-ai-assistant/README.md) · [AI systems](../README.md) · [Portfolio home](../../README.md)

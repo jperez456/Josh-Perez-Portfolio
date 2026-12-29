@@ -1,39 +1,35 @@
 # Josh Perez | Engineering Portfolio
 
-**Electronics · Embedded systems · Robotics · AI systems**
+**Simple view** &nbsp;·&nbsp; [In-depth view →](IN-DEPTH.md)
 
-Incoming Wake Technical Community College student (January 2027), pursuing electrical engineering. I learn through independent projects, turning ideas into prototypes, researching components and iterating on engineering decisions.
+I start at Wake Technical Community College in January 2027 to pursue electrical engineering. I build electronics, robots and software for my home.
 
-## Selected projects — quick view
+## Selected projects
 
-| Physical desk robot prototype | LCD masterboard · Revision 1 |
+| [Desk robot](hardware/desk-robot/README.md) | [Smart-Home LCD Masterboard](hardware/smart-home-controller/README.md) |
 | :---: | :---: |
-| <a href="hardware/desk-robot/README.md"><img src="hardware/desk-robot/images/prototype-updated.jpeg" width="250" alt="Assembled desk robot prototype"></a> | [Read the design review](hardware/smart-home-controller/README.md) |
-| Assembled; initial power-on observed | Five bare boards received |
+| <a href="hardware/desk-robot/README.md"><img src="hardware/desk-robot/images/prototype-updated.jpeg" width="250" alt="Assembled desk robot prototype"></a> | <a href="hardware/smart-home-controller/README.md"><img src="hardware/smart-home-controller/images/r11-front.png" width="300" alt="LCD masterboard R11 front layout rendered in KiCad"></a> |
+| I assembled the robot and observed its first power-on. | I received five bare Revision 1 boards. R11 passed KiCad checks and remains unbuilt. |
+| [View the prototype](hardware/desk-robot/README.md) | [Compare the two boards](hardware/smart-home-controller/README.md) |
 
-| Project | Milestone | Engineering focus |
-| --- | --- | --- |
-| [AI Desk Robot](hardware/desk-robot/README.md) | Assembled prototype; initial power-on observed | Mechanical CAD, ESP32, servos, soldered electronics |
-| [Smart-Home LCD Masterboard](hardware/smart-home-controller/README.md) | Five bare PCBs received | Four-layer KiCad design, RP2040, fabrication and design review |
-| [Local AI Assistant](ai-systems/local-ai-assistant/README.md) | Daily-use TV control; multi-model application under development | AI-assisted software engineering, inference, tool interfaces and simulation |
-| [Multi-agent ecosystem](ai-systems/multi-agent-ecosystem/README.md) | Specialist cloud agents and local assistant | Coordination, knowledge management and human oversight |
+## How I coordinate AI work
 
-## Technical view
+I use a local AI assistant alongside specialist Grok agents and ChatGPT. I direct the work and review the results. When one check finishes and another fails, the software can keep the first result and show me what’s missing.
 
-[Hardware: desk robot](hardware/desk-robot/README.md) · [Hardware: LCD controller](hardware/smart-home-controller/README.md) · [AI systems](ai-systems/README.md) · [Engineering verification](ai-systems/engineering-verification/README.md) · [Applied skills](technical-skills.md) · [Shared knowledge and agent mail](ai-systems/knowledge-and-mail/README.md)
+### Cloud agent harness
 
-## Engineering philosophy and long-term vision
+I define how specialists divide work, check each other’s conclusions and know when to bring a decision back to me. On one project, the agents closed eight of 14 tasks. Six closed without any recorded intervention from me after kickoff. I approved the other two.
 
-I aspire to contribute to pioneering engineering teams in advanced technology, aerospace and robotics. I am exploring both embedded systems and robotics because I see a real opening for AI integration in these fields, whether as an engineering tool or through machine learning and real-time decision-making within physical systems. My long-term goal is to develop the electrical engineering and AI expertise needed to help turn these opportunities into reliable, practical technology.
+[Simple view](ai-systems/cloud-agent-harness/README.md) · [In-depth view and evidence](ai-systems/cloud-agent-harness/IN-DEPTH.md)
 
-## Engineering approach
+### Local AI and infrastructure
 
-My background in construction and renovation project management informs how I approach engineering: identify constraints, evaluate alternatives, coordinate resources and verify outcomes. I define objectives, research components, build physical prototypes and review AI-assisted implementations. I distinguish personal work from AI-generated code and designs, and separate implementation from demonstrated operation. These projects are independent development efforts, not production-qualified products.
+[AI systems overview](ai-systems/README.md) · [Local harness walkthrough](ai-systems/ai-harness/README.md) · [How I choose a model](ai-systems/local-ai-assistant/IN-DEPTH.md)
 
-## Disclosure
+**[Local AI assistant](ai-systems/local-ai-assistant/README.md)** · I use the TV controls daily. My next milestone is business integration, with training and evaluation focused on how I prefer to work.
 
-Copyright © 2026 Josh Perez. Portfolio materials are presented for evaluation; no open-source license or permission to reproduce proprietary designs is granted.
+[Explore the engineering details](IN-DEPTH.md) · [LCD revision history](hardware/smart-home-controller/IN-DEPTH.md#revision-history)
 
-The AI projects are ongoing independent research and development. This portfolio is limited to selected capabilities, engineering objectives and validation milestones. Proprietary system architecture, implementation methods and confidential project materials are intentionally withheld.
+---
 
-*Status cutoff: December 8, 2026.*
+Copyright © 2026 Josh Perez. Portfolio materials are for evaluation. No open-source license or permission to reproduce proprietary designs is granted.
