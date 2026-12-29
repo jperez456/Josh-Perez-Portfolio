@@ -6,15 +6,15 @@ Incoming Wake Technical Community College student (January 2027), pursuing elect
 
 ## Selected projects — quick view
 
-| Physical desk robot prototype | LCD masterboard R11 · KiCad render |
+| Physical desk robot prototype | LCD masterboard · Revision 1 |
 | :---: | :---: |
-| <a href="hardware/desk-robot/README.md"><img src="hardware/desk-robot/images/prototype-updated.jpeg" width="250" alt="Assembled desk robot prototype"></a> | <a href="hardware/smart-home-controller/README.md"><img src="hardware/smart-home-controller/images/r11-front.png" width="330" alt="Front of the R11 LCD masterboard in KiCad"></a> |
-| Assembled; initial power-on observed | CAD-verified prototype · R11 has not been manufactured or physically tested |
+| <a href="hardware/desk-robot/README.md"><img src="hardware/desk-robot/images/prototype-updated.jpeg" width="250" alt="Assembled desk robot prototype"></a> | [Read the design review](hardware/smart-home-controller/README.md) |
+| Assembled; initial power-on observed | Five bare boards received |
 
 | Project | Milestone | Engineering focus |
 | --- | --- | --- |
 | [AI Desk Robot](hardware/desk-robot/README.md) | Assembled prototype; initial power-on observed | Mechanical CAD, ESP32, servos, soldered electronics |
-| [Smart-Home LCD Masterboard](hardware/smart-home-controller/README.md) | R11 CAD-verified prototype | Four-layer PCB redesign, connector mapping and power analysis |
+| [Smart-Home LCD Masterboard](hardware/smart-home-controller/README.md) | Five bare PCBs received | Four-layer KiCad design, RP2040, fabrication and design review |
 | [Local AI Assistant](ai-systems/local-ai-assistant/README.md) | Daily-use TV control; multi-model application under development | AI-assisted software engineering, inference, tool interfaces and simulation |
 | [Multi-agent ecosystem](ai-systems/multi-agent-ecosystem/README.md) | Specialist cloud agents and local assistant | Coordination, knowledge management and human oversight |
 
